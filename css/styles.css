@@ -9,7 +9,7 @@
 }
 
 body {
-    height: 300vh;
+    height: 100vh;
 }
 
 /*header y navegación con barra fija de menu*/
@@ -44,15 +44,7 @@ body {
     font-weight: 600;
 
 }
-.nav>a:hover{
-    font-size: 1.4rem;
-    color:rgba(201, 134, 10, 0.717);
-}
 
-.nav>i:hover{
-    font-size: 1.4rem;
-    color:rgba(201, 134, 10, 0.717);
-}
 .navbar {
     display: flex;
     /*necesito otro flexbox que se aplique a los li desde ul */
@@ -77,6 +69,37 @@ body {
     font-size: 1.4rem;
     color:rgba(201, 134, 10, 0.717);
 }
+
+.nav>a:hover{
+    font-size: 1.4rem;
+    color:rgba(201, 134, 10, 0.717);
+}
+
+.nav i:hover{
+    font-size: 1.4rem;
+    color:rgba(201, 134, 10, 0.717);
+}
+
+/* =================
+ Boton hamburguesa mobile, va a estar oculto en desktop y visible en mobile  
+   =================
+*/
+
+.mobile{
+    display: none; 
+    align-items: center;
+}
+
+/* boton cerrar menu mobile
+*/
+.close{
+    display: none;
+}
+
+/*  Responsive menu deslizante desde la derecha en
+pantallas pequeñas*/
+
+
 
 .hero {
     height: 80vh;
