@@ -1,0 +1,61 @@
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+main {
+    min-height: 80vh;
+}
+
+.header .navbar {
+    padding: 0;
+}
+
+
+/* =========================
+   GRID DE SERVICIOS
+========================= */
+
+.servicios-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+}
+
+
+/* =========================
+   TARJETAS
+========================= */
+
+.servicios-grid .card {
+
+    text-align: center;
+
+}
+
+.servicios-grid h3 {
+
+    margin-bottom: 15px;
+
+    color: rgb(179, 104, 50);
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .servicios-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

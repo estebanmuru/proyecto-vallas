@@ -15,7 +15,7 @@ body {
 /*header y navegación con barra fija de menu*/
 
 .header {
-    padding: 50px;
+    padding: 20px;
     background-color: beige;
     z-index: 999;
     position: sticky;
@@ -49,12 +49,12 @@ body {
     display: flex;
     /*necesito otro flexbox que se aplique a los li desde ul */
     margin-left: 20px;
-    text-decoration: none;
+    text-decoration: none;    
 }
 
 .navbar li {
     list-style: none;
-    padding: 0 20px;
+    padding: 0 20px; 
 
 }
 
