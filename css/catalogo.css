@@ -1,10 +1,30 @@
-
 /* Título del catálogo */
 main h1 {
     text-align: center;
     margin: 40px 0;
 }
 
+/* Ícono de carrito en el header */
+.carrito-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: black;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background-color: rgba(246, 249, 64, 0.724);
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+#contador-carrito {
+    background-color: rgb(179, 104, 50);
+    color: white;
+    font-size: 0.85rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+}
 
 /* Contenedor general de las tarjetas */
 .contenedor-catalogo {
@@ -16,9 +36,11 @@ main h1 {
     padding: 20px;
 }
 
-
 /* Tarjetas individuales */
 .card-producto {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 10px;
@@ -26,6 +48,7 @@ main h1 {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     text-align: center;
 }
+
 .card-producto img {
     width: 100%;
     height: 200px;
@@ -42,10 +65,177 @@ main h1 {
     margin-bottom: 10px;
 }
 
-.resaltada{
-    font-weight: bold;
-    background-color: lightblue;
-    border: 2px solid blue;
+.precio-producto {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #222;
+    margin-top: 10px;
+}
+
+/* Botón agregar al carrito en cada card */
+.btn-agregar {
+    margin-top: 15px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgb(179, 104, 50);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-agregar:hover {
+    background-color: rgb(148, 82, 35);
+}
+
+.btn-agregar:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   SECCIÓN CARRITO
+========================= */
+.carrito-container {
+    max-width: 1200px;
+    margin: 50px auto 60px auto;
+    padding: 30px;
+    background-color: #f9f7f2;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.carrito-container h2 {
+    color: rgb(179, 104, 50);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0d8c8;
+    padding-bottom: 10px;
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #666;
+    padding: 25px 0;
+    font-size: 1.05rem;
+}
+
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e5e5;
+    gap: 15px;
+}
+
+.carrito-item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.carrito-item-info img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    padding: 4px;
+}
+
+.carrito-item-info h4 {
+    margin-bottom: 4px;
+    color: #222;
+}
+
+.carrito-item-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-cantidad {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-cantidad:hover {
+    background-color: #eee;
+}
+
+.carrito-subtotal {
+    font-weight: 700;
+    min-width: 90px;
+    text-align: right;
+}
+
+.btn-eliminar {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.btn-eliminar:hover {
+    color: #922b21;
+}
+
+.carrito-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.carrito-total {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.carrito-acciones {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-vaciar,
+.btn-finalizar {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-vaciar {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-vaciar:hover {
+    background-color: #ccc;
+}
+
+.btn-finalizar {
+    background-color: #25d366;
+    color: white;
+}
+
+.btn-finalizar:hover {
+    background-color: #1ebe5d;
 }
 
 /* Diseño adaptable */
@@ -58,5 +248,15 @@ main h1 {
 @media (max-width: 600px) {
     .contenedor-catalogo {
         grid-template-columns: 1fr;
+    }
+
+    .carrito-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .carrito-item-controles {
+        width: 100%;
+        justify-content: space-between;
     }
 }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -7,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/catalogo.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
     <title>Catálogo</title>
 </head>
 
@@ -27,14 +26,33 @@
                 <li><a href="/pages/contacto.html">Contacto</a></li>
             </ul>
 
+            <a href="#seccion-carrito" class="carrito-nav" title="Ver carrito">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="contador-carrito">0</span>
+            </a>
+
             <i class="fa-solid fa-bars"></i>
         </nav>
     </header>
 
     <main>
-        <h1>CATALOGO DE PRODUCTOS</h1>
+        <h1>CATÁLOGO DE PRODUCTOS</h1>
 
+        <!-- Contenedor donde JS insertará las cards -->
+        <div id="contenedor-catalogo" class="contenedor-catalogo"></div>
 
+        <!-- Sección del carrito -->
+        <section id="seccion-carrito" class="carrito-container">
+            <h2><i class="fa-solid fa-cart-shopping"></i> Tu Carrito</h2>
+            <div id="lista-carrito" class="lista-carrito"></div>
+            <div class="carrito-footer">
+                <p class="carrito-total">Total: $<span id="total-carrito">0</span></p>
+                <div class="carrito-acciones">
+                    <button id="btn-vaciar" class="btn-vaciar">Vaciar carrito</button>
+                    <button id="btn-finalizar" class="btn-finalizar">Confirmar Compra</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
@@ -43,4 +61,5 @@
 
     <script src="/js/catalogo.js"></script>
 </body>
+
 </html>
