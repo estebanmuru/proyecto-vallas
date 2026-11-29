@@ -44,6 +44,8 @@ main h1 {
 
 .resaltada{
     font-weight: bold;
+    background-color: lightblue;
+    border: 2px solid blue;
 }
 
 /* Diseño adaptable */

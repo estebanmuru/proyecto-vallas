@@ -80,8 +80,17 @@ function agregarProductos() {
 agregarProductos();
 
 const primera = document.querySelector('.card-producto');
-primera.style.backgroundColor = 'lightblue';
-primera.classList.add('resaltada');
+
+
+
+let contador = 0;
+while (contador < 10)
+    {
+    setTimeout(()=>{
+    primera.classList.toggle('resaltada');
+    },contador*1000);
+    contador ++;
+}
 
 
 

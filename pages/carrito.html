@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="carrito">
+        <h2>Carrito de Compras</h2>
+        <ul id="lista-carrito">
+            <!-- Acá adentro JavaScript va a crear los <li> dinámicamente -->
+        </ul>
+        <button id="boton-agregar">Agregar Producto</button>
+        <button id="vaciar-carrito">Vaciar Carrito</button>
+    </div>
+
+    <script>
+        // evento boton agregar
+        document.getElementById("boton-agregar").addEventListener("click", function () {
+            let producto = { id: 1, nombre: "Producto 1", precio: 10 };
+            let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+            carrito.push(producto);
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            actualizarCarrito();
+        });
+
+        // Evento para el botón de vaciar 
+        document.getElementById("vaciar-carrito").addEventListener("click", function () {
+            localStorage.removeItem("carrito");
+            actualizarCarrito();
+        });
+
+        // actualizo carrito
+        function actualizarCarrito() {
+            // 1. Agarro el <ul> vacío del HTML
+            const lista = document.getElementById("lista-carrito");
+            
+            // 2. Lo limpio para que no se dupliquen los productos viejos al volver a dibujar
+            lista.innerHTML = "";
+
+            // 3. traigo los productos guardados en localStorage
+            let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+            // 4. Recorro el array y creo un <li> por cada producto
+            carrito.forEach(function (producto) {
+                let item = document.createElement("li"); // Crea <li></li> en el aire
+                item.textContent = producto.nombre + " - $" + producto.precio; // Le escribe el texto adentro
+                lista.appendChild(item); // Lo mete adentro del <ul> en el HTML
+            });
+        }
+
+        // se llama a la función apenas carga la página para mostrar si ya había algo guardado
+        actualizarCarrito();
+    </script>
+</body>
+</html>
