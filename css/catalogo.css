@@ -238,6 +238,38 @@ main h1 {
     background-color: #1ebe5d;
 }
 
+/* =========================
+   MENSAJES DE CONFIRMACIÓN Y ERROR
+========================= */
+.alerta-exito,
+.alerta-error,
+.mensaje-error {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.alerta-exito {
+    background-color: #e8f8ef;
+    color: #155724;
+    border: 1px solid #25d366;
+}
+
+.alerta-error,
+.mensaje-error {
+    background-color: #fdecea;
+    color: #922b21;
+    border: 1px solid #c0392b;
+    text-align: center;
+}
+
+.mensaje-error {
+    grid-column: 1 / -1; /* Hace que el error ocupe todo el ancho del grid si falla el fetch */
+}
+
+
 /* Diseño adaptable */
 @media (max-width: 900px) {
     .contenedor-catalogo {

@@ -10,27 +10,27 @@ const totalCarrito = document.getElementById('total-carrito');
 const contadorCarrito = document.getElementById('contador-carrito');
 const btnVaciar = document.getElementById('btn-vaciar');
 const btnFinalizar = document.getElementById('btn-finalizar');
+const mensajeConfirmacion = document.getElementById('mensaje-confirmacion');
+
+// Variable para controlar el temporizador del mensaje
+let temporizadorMensaje;
 
 // 2. Función asíncrona para traer los datos desde el JSON (Simulando API)
 async function cargarProductos() {
     try {
         const respuesta = await fetch('/api/vallas.json');
 
-        // Condicional IF para capturar errores HTTP (ej. 404 archivo no encontrado)
         if (!respuesta.ok) {
             throw new Error(`Error al conectar con el servidor (Código: ${respuesta.status})`);
         }
 
-        // Guardo los datos 
         productos = await respuesta.json();
 
-        // Si el JSON viene vacío
         if (productos.length === 0) { 
             contenedorCatalogo.innerHTML = '<p>No hay vallas disponibles en este momento.</p>';
             return;
         }
 
-        // Si todo esta ok arma las tarjetas
         agregarProductos();
 
     } catch (error) {
@@ -85,7 +85,7 @@ function crearProducto(producto) {
     return tarjeta;
 }
 
-// 4. Renderizar todas las tarjetas en el catálogo
+// 4. Renderiza todas las tarjetas en el catálogo
 function agregarProductos() {
     productos.forEach(producto => {
         const tarjeta = crearProducto(producto);
@@ -101,9 +101,13 @@ function agregarAlCarrito(codigo) {
         itemExistente.cantidad++;
     } else {
         const producto = productos.find(p => p.codigo === codigo);
-        if (!producto) return; // Seguridad extra por si aún no cargó
+        if (!producto) return;
         carrito.push({ ...producto, cantidad: 1 });
     }
+
+    // Limpia el cartel al instante si el usuario vuelve a agregar productos
+    mensajeConfirmacion.innerHTML = '';
+    clearTimeout(temporizadorMensaje);
 
     actualizarCarrito();
 }
@@ -177,15 +181,34 @@ function actualizarCarrito() {
     contadorCarrito.textContent = totalUnidades;
 }
 
+// Función auxiliar para mostrar mensajes temporales (se borran a los 5 segundos)
+function mostrarMensaje(html) {
+    mensajeConfirmacion.innerHTML = html;
+    clearTimeout(temporizadorMensaje);
+    temporizadorMensaje = setTimeout(() => {
+        mensajeConfirmacion.innerHTML = '';
+    }, 5000);
+}
+
 // Eventos de botones generales del carrito
 btnVaciar.addEventListener('click', vaciarCarrito);
 
 btnFinalizar.addEventListener('click', () => {
     if (carrito.length === 0) {
-        alert('Tu carrito está vacío.');
+        mostrarMensaje('<p class="alerta-error"> Tu carrito está vacío.</p>');
         return;
     }
-    alert('¡Solicitud enviada! Total estimado: $' + totalCarrito.textContent);
+
+    const totalFinal = totalCarrito.textContent;
+    const numeroOrden = Math.floor(1000 + Math.random() * 9000);
+
+    mostrarMensaje(`
+        <div class="alerta-exito">
+            <p>✅ <strong>¡Solicitud confirmada!</strong> (Orden #${numeroOrden})</p>
+            <p>Total estimado: $${totalFinal}. Nos pondremos en contacto a la brevedad.</p>
+        </div>
+    `);
+
     vaciarCarrito();
 });
 
