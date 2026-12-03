@@ -204,7 +204,7 @@ btnFinalizar.addEventListener('click', () => {
 
     mostrarMensaje(`
         <div class="alerta-exito">
-            <p>✅ <strong>¡Solicitud confirmada!</strong> (Orden #${numeroOrden})</p>
+            <p> <strong>¡Solicitud confirmada!</strong> (Orden #${numeroOrden})</p>
             <p>Total estimado: $${totalFinal}. Nos pondremos en contacto a la brevedad.</p>
         </div>
     `);
