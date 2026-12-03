@@ -1,0 +1,26 @@
+[
+  {
+    "codigo": 1,
+    "imagen": "/api/uploads/vallas/valla_peatonal.jpg",
+    "nombre": "Valla peatonal",
+    "tipo": "Peatonal",
+    "descripcion": "Valla metálica para delimitación de espacios.",
+    "precio": 15000
+  },
+  {
+    "codigo": 2,
+    "imagen": "/api/uploads/vallas/valla_obra.jpg",
+    "nombre": "Valla de obra",
+    "tipo": "Obra",
+    "descripcion": "Valla para señalización y protección de obras.",
+    "precio": 18000
+  },
+  {
+    "codigo": 3,
+    "imagen": "/api/uploads/vallas/valla_contencion.jpg",
+    "nombre": "Valla de contención",
+    "tipo": "Contención",
+    "descripcion": "Valla para organizar y delimitar sectores.",
+    "precio": 22000
+  }
+]

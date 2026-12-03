@@ -1,34 +1,8 @@
-// 1. Array de productos (con precio incluido para calcular el total)
-const productos = [
-    {
-        codigo: 1,
-        imagen: '/img/vallas/valla_peatonal.jpg',
-        nombre: 'Valla peatonal',
-        tipo: 'Peatonal',
-        descripcion: 'Valla metálica para delimitación de espacios.',
-        precio: 15000
-    },
-    {
-        codigo: 2,
-        imagen: '/img/vallas/valla_obra.jpg',
-        nombre: 'Valla de obra',
-        tipo: 'Obra',
-        descripcion: 'Valla para señalización y protección de obras.',
-        precio: 18000
-    },
-    {
-        codigo: 3,
-        imagen: '/img/vallas/valla_contencion.jpg',
-        nombre: 'Valla de contención',
-        tipo: 'Contención',
-        descripcion: 'Valla para organizar y delimitar sectores.',
-        precio: 22000
-    }
-];
+// 1. Variable vacía que se llena cuando responda la "API simulada"
+let productos = [];
 
 // Cargar carrito guardado en localStorage o iniciar vacío
 let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-
 
 const contenedorCatalogo = document.getElementById('contenedor-catalogo');
 const listaCarrito = document.getElementById('lista-carrito');
@@ -37,7 +11,40 @@ const contadorCarrito = document.getElementById('contador-carrito');
 const btnVaciar = document.getElementById('btn-vaciar');
 const btnFinalizar = document.getElementById('btn-finalizar');
 
-// 2. Función que crea una tarjeta de producto con su botón
+// 2. Función asíncrona para traer los datos desde el JSON (Simulando API)
+async function cargarProductos() {
+    try {
+        const respuesta = await fetch('/api/vallas.json');
+
+        // Condicional IF para capturar errores HTTP (ej. 404 archivo no encontrado)
+        if (!respuesta.ok) {
+            throw new Error(`Error al conectar con el servidor (Código: ${respuesta.status})`);
+        }
+
+        // Guardo los datos 
+        productos = await respuesta.json();
+
+        // Si el JSON viene vacío
+        if (productos.length === 0) { 
+            contenedorCatalogo.innerHTML = '<p>No hay vallas disponibles en este momento.</p>';
+            return;
+        }
+
+        // Si todo esta ok arma las tarjetas
+        agregarProductos();
+
+    } catch (error) {
+        console.error('Error técnico:', error);
+        contenedorCatalogo.innerHTML = `
+            <div class="mensaje-error">
+                <p> No se pudieron cargar las vallas. Intente nuevamente más tarde.</p>
+                <small>Detalle: ${error.message}</small>
+            </div>
+        `;
+    }
+}
+
+// 3. Función que crea una tarjeta de producto con su botón
 function crearProducto(producto) {
     const tarjeta = document.createElement('div');
     tarjeta.classList.add('card-producto');
@@ -78,7 +85,7 @@ function crearProducto(producto) {
     return tarjeta;
 }
 
-// 3. Renderizar todas las tarjetas en el catálogo
+// 4. Renderizar todas las tarjetas en el catálogo
 function agregarProductos() {
     productos.forEach(producto => {
         const tarjeta = crearProducto(producto);
@@ -86,7 +93,7 @@ function agregarProductos() {
     });
 }
 
-// 4. Lógica del carrito
+// 5. Lógica del carrito
 function agregarAlCarrito(codigo) {
     const itemExistente = carrito.find(item => item.codigo === codigo);
 
@@ -94,6 +101,7 @@ function agregarAlCarrito(codigo) {
         itemExistente.cantidad++;
     } else {
         const producto = productos.find(p => p.codigo === codigo);
+        if (!producto) return; // Seguridad extra por si aún no cargó
         carrito.push({ ...producto, cantidad: 1 });
     }
 
@@ -182,5 +190,5 @@ btnFinalizar.addEventListener('click', () => {
 });
 
 // Inicializar
-agregarProductos();
+cargarProductos();
 actualizarCarrito();
